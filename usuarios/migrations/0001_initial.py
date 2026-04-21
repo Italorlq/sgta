@@ -1,0 +1,20 @@
+from django.db import migrations, models
+
+
+class Migration(migrations.Migration):
+    initial = True
+    dependencies = []
+
+    operations = [
+        migrations.CreateModel(
+            name='Usuario',
+            fields=[
+                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+                ('nome',         models.CharField(max_length=150, verbose_name='Nome')),
+                ('email',        models.EmailField(unique=True, verbose_name='E-mail')),
+                ('ativo',        models.BooleanField(default=True, verbose_name='Ativo')),
+                ('data_criacao', models.DateTimeField(auto_now_add=True, verbose_name='Data de Criação')),
+            ],
+            options={'verbose_name': 'Usuário', 'verbose_name_plural': 'Usuários', 'ordering': ['nome']},
+        ),
+    ]
